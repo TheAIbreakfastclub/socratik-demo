@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Socratik · Atelier enseignant</title>
+  <link rel="stylesheet" href="./app.css">
+  <script src="./resources.js" defer></script>
+  <script src="./harness.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><p class="brand">SOCRATIK</p><h1>Atelier enseignant</h1><p>Démonstrateur expérimental de didactique</p></div>
+    <button id="demo" class="secondary">Lancer la démonstration hors ligne</button>
+  </header>
+  <main>
+    <p class="intro">Choisissez un cas fictif ou décrivez votre situation. Les analyses de conformité restent dans votre navigateur.</p>
+    <p class="privacy">Ne saisissez aucune donnée personnelle ou confidentielle, y compris dans les réponses et les fichiers importés.</p>
+    <nav aria-label="Étapes de l’atelier" class="steps">
+      <button type="button" class="secondary" data-step="1" aria-current="step">01. Situation pédagogique</button>
+      <button type="button" class="secondary" data-step="2">02. Analyse avec Mistral ESR</button>
+      <button type="button" class="secondary" data-step="3">03. Didactic Harness</button>
+      <button type="button" class="secondary" data-step="4">04. Correction et rapport</button>
+    </nav>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <div class="workspace">
+      <section data-panel="1">
+        <h2 tabindex="-1">Situation pédagogique</h2>
+        <label for="cas">Charger un cas fictif</label>
+        <select id="cas"><option value="">Nouvelle situation</option></select>
+        <div class="fields">
+          <label>Ressources disciplinaires
+            <select id="domain-pack"><option value="">Socle transdisciplinaire</option></select>
+          </label>
+          <label>Langue de l’analyse
+            <select id="analysis-language"><option value="fr">Français</option><option value="en">English</option></select>
+          </label>
+        </div>
+        <p class="muted">Saisissez la situation en français ou en anglais. Le format JSON C1 est commun aux deux langues.</p>
+        <div class="fields">
+          <label>Identifiant <input id="id" required value="SITUATION-01"></label>
+          <label>Discipline <input id="discipline" required></label>
+          <label>Niveau <input id="niveau" required></label>
+        </div>
+        <label>Objectifs, un par ligne <textarea id="objectifs" rows="2" required></textarea></label>
+        <label>Tâches, une par ligne <textarea id="taches" rows="2" required></textarea></label>
+        <details>
+          <summary>Contraintes et observations</summary>
+          <div class="fields">
+            <label>Effectif <input id="effectif" type="number" min="1"></label>
+            <label>Nombre de groupes <input id="nombre" type="number" min="1"></label>
+            <label>Taille des groupes <input id="taille" type="number" min="1"></label>
+            <label>Présentiel (min) <input id="presentiel_minutes" type="number" min="0"></label>
+            <label>Asynchrone (min) <input id="asynchrone_minutes" type="number" min="0"></label>
+          </div>
+          <label>Observations réalisées, une par ligne <textarea id="observations" rows="2"></textarea></label>
+          <label>Identifiants de références, un par ligne <textarea id="source_refs" rows="2"></textarea></label>
+          <label>Ressources <textarea id="ressources" rows="2"></textarea></label>
+          <label>Assistance <textarea id="assistance" rows="2"></textarea></label>
+          <label>Évaluation <textarea id="evaluation" rows="2"></textarea></label>
+        </details>
+        <p class="muted" id="case-note"></p>
+        <button id="next-situation">Préparer l’analyse ESR</button>
+      </section>
+      <section data-panel="2" hidden>
+        <h2 tabindex="-1">Analyse avec Mistral ESR</h2>
+        <div class="actions">
+          <button id="prompt-button">Générer le prompt</button>
+          <button id="copy-prompt" class="secondary" disabled>Copier le prompt</button>
+          <button id="download-prompt" class="secondary" disabled>Télécharger le prompt</button>
+          <a class="button secondary" href="https://chat.celestia.cines.fr/chat" target="_blank" rel="noopener noreferrer">Ouvrir Le Chat ESR</a>
+        </div>
+        <label>Prompt complet pour Le Chat ESR
+          <textarea id="prompt" rows="6" readonly spellcheck="false"></textarea>
+        </label>
+        <label>Réponse brute de Le Chat ESR
+          <textarea id="response" rows="8" spellcheck="false" placeholder="Collez ici la réponse complète, y compris le texte autour du JSON."></textarea>
+        </label>
+        <label>Ou charger un fichier UTF-8 <input id="response-file" type="file" accept=".txt,.json,text/plain,application/json"></label>
+        <button id="check">Contrôler et conserver la tentative</button>
+      </section>
+    </div>
+    <section data-panel="3" hidden>
+      <h2 tabindex="-1">Didactic Harness</h2>
+      <p class="muted" id="no-result">Contrôlez une réponse dans l’étape Analyse avec Mistral ESR ou lancez la démonstration.</p>
+      <div id="results" hidden>
+        <label>Tentative à examiner <select id="attempt"></select></label>
+        <div id="diagnostic"></div>
+        <details>
+          <summary>Réponse conservée pour cette tentative</summary>
+          <label>Texte transmis au contrôle <textarea id="archived-response" rows="6" readonly></textarea></label>
+        </details>
+        <button id="next-report">Voir la correction et le rapport</button>
+      </div>
+    </section>
+    <section data-panel="4" hidden>
+      <div class="section-head">
+        <h2 tabindex="-1">Correction et rapport</h2>
+        <div class="actions">
+          <button id="export" class="secondary">Exporter le rapport</button>
+          <button id="export-json" class="secondary">Exporter les traces JSON</button>
+        </div>
+      </div>
+      <p class="muted">Les contrôles portent sur le scénario déclaré. Les décisions didactiques restent du ressort de l’enseignant. Exportez vos traces avant de fermer l’onglet.</p>
+      <div class="comparison" id="comparison"></div>
+      <label>Tentative à corriger <select id="report-attempt"></select></label>
+      <div id="correction-box" hidden>
+        <label>Demande de correction générée <textarea id="correction" rows="6" readonly></textarea></label>
+        <button id="copy-correction" class="secondary">Copier la demande</button>
+      </div>
+    </section>
+    <details class="explainer">
+      <summary>Comprendre les Didactic Skills et les contrôles</summary>
+      <h2>Trois compétences didactiques</h2>
+      <dl>
+        <dt>DS01 · Objet didactique</dt><dd>Distingue le savoir visé, la tâche et les opérations attendues.</dd>
+        <dt>DS02 · Cohérence didactique</dt><dd>Examine l’alignement, les occasions de pratique, l’assistance et les contraintes.</dd>
+        <dt>DS03 · Preuves d’apprentissage</dt><dd>Examine ce que les observations permettent d’affirmer et à quelles conditions.</dd>
+      </dl>
+      <h2>Six contrôles de conformité</h2>
+      <dl>
+        <dt>H01 · Structure</dt><dd>Objet JSON, champs et valeurs attendus.</dd>
+        <dt>H02 · Temporalité</dt><dd>Durées, activités successives et simultanées.</dd>
+        <dt>H03 · Contraintes</dt><dd>Effectif, groupes et modifications à arbitrer.</dd>
+        <dt>H04 · Couverture individuelle</dt><dd>Occasions prévues, tours et disponibilité déclarée des observateurs.</dd>
+        <dt>H05 · Observations et preuves</dt><dd>Indices d’observation et portée déclarée des affirmations.</dd>
+        <dt>H06 · Abstention</dt><dd>Références déclarées et abstention lorsque la source manque.</dd>
+      </dl>
+      <p>Les résultats distinguent conformité, non-conformité, indétermination et revue humaine. Ils ne constituent pas une validation scientifique ni institutionnelle.</p>
+      <h2>Ressources disciplinaires</h2>
+      <p>English Language Teaching éclaire l’interaction orale et le feedback. Scientific English / ESP-EAP aide à distinguer maîtrise de la langue, conventions du genre et compréhension scientifique. Les ressources complètent les trois compétences pour l’analyse ESR.</p>
+    </details>
+  </main>
+  <footer>Guillaume Massol<br>Université de Toulouse<br>Expérimentation Mistral ESR / AMUE — 2026<br><a href="./ATTRIBUTIONS.txt">Attributions</a> · <a href="./LICENSE.md">Licence des ressources</a></footer>
+</body>
+</html>

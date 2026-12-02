@@ -1,0 +1,21 @@
+Socratik — Guillaume Massol, Université de Toulouse.
+Démonstrateur expérimental Mistral ESR / AMUE — 2026.
+
+Certaines méthodes s’inscrivent dans la continuité de Scientific English Agents,
+Guillaume Massol, version 3.0.0, sous licence CC BY 4.0.
+Source : https://github.com/TheAIbreakfastclub/scientific_english_agents-public
+Licence : https://creativecommons.org/licenses/by/4.0/
+
+Adaptations Socratik : nouvelles compétences didactiques, contrat de sortie,
+cas fictifs, portage du harness et interface statique. Dans les notices de
+références, les liens relatifs au dépôt ont été remplacés par leurs libellés.
+Les textes et jeux de données tiers cités ne sont pas inclus.
+Les exemples de démonstration sont des simulations créées pour cette interface.
+
+Les packs ELT et ESP-EAP sont des synthèses originales Socratik, inspirées de
+SEA. Le CECRL du Conseil de l’Europe, l’Academic Word List d’Averil Coxhead et
+l’analyse des genres de John M. Swales sont cités comme repères. Aucun
+descripteur officiel, liste lexicale ou extrait de ces sources n’est distribué.
+
+Voir LICENSE.md pour le périmètre de la CC BY 4.0 appliquée aux contenus
+pédagogiques de Socratik, y compris ceux embarqués dans resources.js.
