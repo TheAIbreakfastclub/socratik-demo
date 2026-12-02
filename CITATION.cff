@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite Socratik and identify the demonstrator revision used."
+title: "Socratik"
+authors:
+  - family-names: Massol
+    given-names: Guillaume
+type: software
+repository-code: "https://github.com/TheAIbreakfastclub/socratik-demo"
+url: "https://theaibreakfastclub.github.io/socratik-demo/"
+references:
+  - type: software
+    title: "Scientific English Agents"
+    authors:
+      - family-names: Massol
+        given-names: Guillaume
+    version: "3.0.0"
+    repository-code: "https://github.com/TheAIbreakfastclub/scientific_english_agents-public"
