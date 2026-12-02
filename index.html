@@ -3,31 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>Socratik · Atelier enseignant</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>SOCRATIK · Didactic Intelligence Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23112b36' d='M12 1 22 7v10l-10 6-10-6V7z'/%3E%3Cpath fill='none' stroke='%2392d5ce' d='m12 4 7 4v8l-7 4-7-4V8zM5 8l14 8M19 8 5 16m7-12v16'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./app.css">
   <script src="./resources.js" defer></script>
   <script src="./harness.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div><p class="brand">SOCRATIK</p><h1>Atelier enseignant</h1><p>Démonstrateur expérimental de didactique</p></div>
-    <button id="demo" class="secondary">Lancer la démonstration hors ligne</button>
+
+  <div class="topbar">
+    <a class="wordmark" href="#accueil">SOCRATIK</a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a><a href="#domaines">Domaines d’intervention</a><a href="#cas-pratiques">Cas pratiques</a>
+      <a href="#atelier">Atelier</a><a href="#a-propos">À propos</a>
+    </nav>
+    <div class="top-actions">
+      <div class="language-switch" role="group" aria-label="Langue de l’interface">
+        <button type="button" lang="fr" data-ui-language="fr" aria-pressed="true">FR</button>
+        <button type="button" lang="en" data-ui-language="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="button" href="#atelier">Accéder à l’atelier</a>
+    </div>
+  </div>
+  <header class="masthead" id="accueil">
+    <div class="masthead-inner">
+      <div class="hero-copy">
+        <p class="lab-label">DIDACTIC INTELLIGENCE LAB</p>
+        <h1>Adapter son enseignement à l'heure de l'IA.</h1>
+        <p class="hero-lead">Analysez vos activités pédagogiques, identifiez les usages pertinents de l'intelligence artificielle et faites évoluer vos modalités d'évaluation sans perdre de vue les apprentissages.</p>
+        <div class="hero-actions">
+          <a class="button demo-action" href="#atelier">Analyser mon enseignement</a>
+          <a class="button hero-link" href="#cas-pratiques">Explorer un exemple</a>
+          <p>Sans installation. Sans clé API. Toutes disciplines.</p>
+        </div>
+      </div>
+      <div class="motion-stage">
+      <svg class="lab-symbol" viewBox="0 0 480 360" role="img" aria-labelledby="symbol-title">
+        <title id="symbol-title">Symbole Socratik, réseau hexagonal de concepts reliés</title>
+        <defs>
+          <radialGradient id="motion-aura"><stop stop-color="#92d5ce" stop-opacity=".26"/><stop offset="1" stop-color="#92d5ce" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse class="network-aura" cx="247" cy="183" rx="210" ry="161" fill="url(#motion-aura)"/>
+        <g data-depth="-0.4">
+          <g class="network-orbit" fill="none">
+            <ellipse cx="243" cy="180" rx="176" ry="118" transform="rotate(-20 243 180)" />
+            <path d="M38 182c52-104 139-152 243-132 82 16 153 75 153 155s-87 125-184 127" />
+            <path class="orbit-signal" pathLength="100" d="M38 182c52-104 139-152 243-132 82 16 153 75 153 155s-87 125-184 127" />
+          </g>
+          <g class="network-background" fill="none">
+            <path d="M40 195 92 116 143 129l24-58m-20 174-56-20-51-30m326-89 46 37 40 77m-110 30 51 24 59-54M110 295l44-51 73 31"/>
+            <circle cx="40" cy="195" r="3"/><circle cx="92" cy="116" r="3"/><circle cx="167" cy="71" r="3"/><circle cx="452" cy="220" r="3"/><circle cx="393" cy="274" r="3"/>
+          </g>
+        </g>
+        <g data-depth="0.55">
+          <g class="network-plane" fill="none">
+            <path d="M242 62 350 123v108l-108 63-107-63V123zM242 62l-58 78 58 57 58-57-58-78M135 123l49 17m116 0 50-17m0 108-50-25-58 88-58-88-49 25m49-66v41m116-66v66m-116 0h116m-116-66h116m-58 57v97"/>
+            <path class="evolving-link link-a" d="M135 123Q146 205 242 197T350 231"/>
+            <path class="evolving-link link-b" d="M242 62Q180 152 184 206T242 294"/>
+            <path class="evolving-link link-c" d="M350 123Q326 168 242 197T135 231"/>
+          </g>
+          <g class="network-signals" fill="none">
+            <path class="data-signal signal-a" pathLength="100" d="M135 123 184 140 242 197 300 140 350 123"/>
+            <path class="data-signal signal-b" pathLength="100" d="M350 231 300 206 242 197 184 206 135 231"/>
+            <path class="data-signal signal-c" pathLength="100" d="M242 294 242 197 184 140 242 62"/>
+          </g>
+          <g class="network-nodes">
+            <circle cx="242" cy="62" r="5"/><circle cx="350" cy="123" r="5"/><circle cx="350" cy="231" r="5"/>
+            <circle cx="242" cy="294" r="5"/><circle cx="135" cy="231" r="5"/><circle cx="135" cy="123" r="5"/>
+            <circle class="network-node" cx="184" cy="140" r="5"/><circle class="network-node" cx="300" cy="140" r="5"/>
+            <circle class="network-node" cx="184" cy="206" r="5"/><circle class="network-node" cx="300" cy="206" r="5"/>
+            <circle class="network-core" cx="242" cy="197" r="10"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+      <button type="button" class="motion-control" id="motion" aria-pressed="false" hidden>Mettre l’animation en pause</button>
+    </div>
   </header>
   <main>
-    <p class="intro">Choisissez un cas fictif ou décrivez votre situation. Les analyses de conformité restent dans votre navigateur.</p>
-    <p class="privacy">Ne saisissez aucune donnée personnelle ou confidentielle, y compris dans les réponses et les fichiers importés.</p>
+
+    <section class="editorial-section" id="domaines">
+      <h2>Domaines d’intervention</h2>
+      <div class="domain-grid">
+        <article><a href="#atelier" class="domain-card"><span class="domain-art art-1"><svg viewBox="0 0 360 176" aria-hidden="true"><path class="art-trace" d="M5 148C104 153 94 24 179 40s117 80 188-15M-9 169c143 11 158-87 213-71s81 18 174-31"/><path class="art-accent" d="M70 128 165 49l58 46 86-47"/><circle cx="70" cy="128" r="4"/><circle cx="165" cy="49" r="5"/><circle cx="223" cy="95" r="4"/><circle cx="309" cy="48" r="5"/></svg></span><div class="domain-body"><h3>Concevoir et adapter ses cours</h3><p>Adapter les activités aux objectifs d’apprentissage et aux contraintes de l’enseignement.</p><span class="domain-action">Décrire une activité</span></div></a></article>
+        <article><a href="#cas-pratiques" data-open-case="CAS-04" class="domain-card"><span class="domain-art art-2"><svg viewBox="0 0 360 176" aria-hidden="true"><path class="art-trace" d="M0 128C104 35 191 103 360 26M0 142c117-61 199-11 360-82M0 157c101-45 188 3 360-58"/><path class="art-accent" d="M12 140c83-51 146-81 209-45 43 23 76-5 139-24"/><circle cx="119" cy="96" r="4"/><circle cx="213" cy="92" r="6"/><circle cx="304" cy="100" r="4"/></svg></span><div class="domain-body"><h3>Intégrer l’IA à ses pratiques</h3><p>Identifier les usages pertinents de l’IA et préserver les opérations intellectuelles essentielles.</p><span class="domain-action">Voir le cas sur l’IA</span></div></a></article>
+        <article><a href="#cas-pratiques" data-open-case="CAS-02" class="domain-card"><span class="domain-art art-3"><svg viewBox="0 0 360 176" aria-hidden="true"><path class="art-trace" d="M-5 132c50 0 73-25 107-27s55 6 94-24 113 3 170-54M-5 146c84 8 96-12 123-29s44-4 71-15 80 4 175-72"/><path class="art-accent" d="M6 140h35l35-22h37l34-29h46l31-31h35l46-32h53"/><circle cx="113" cy="118" r="5"/><circle cx="193" cy="89" r="5"/><circle cx="259" cy="58" r="5"/></svg></span><div class="domain-body"><h3>Faire évoluer ses évaluations</h3><p>Examiner les modalités d’évaluation et distinguer la qualité d’une production de la maîtrise effective d’un savoir.</p><span class="domain-action">Voir le cas sur l’évaluation</span></div></a></article>
+        <article><a href="#atelier" id="demo-domain" class="domain-card"><span class="domain-art art-4"><svg viewBox="0 0 360 176" aria-hidden="true"><path class="art-trace" d="M-9 103c117 87 166-130 257-63 76 57 42 94 122 105M-5 124c135 45 149-95 229-75 61 15 73 79 141 66"/><path class="art-accent" d="M21 131c51 1 77-41 129-40s90 43 139 10 51-38 76-32"/><circle cx="99" cy="104" r="4"/><circle cx="181" cy="99" r="6"/><circle cx="254" cy="111" r="4"/></svg></span><div class="domain-body"><h3>Garder un regard critique</h3><p>Examiner les recommandations de Mistral ESR et repérer les incohérences avant de les mettre en œuvre.</p><span class="domain-action">Examiner une simulation</span></div></a></article>
+      </div>
+    </section>
+    <section class="editorial-section" id="cas-pratiques">
+      <div class="library-head">
+        <div><h2>Six situations pour prendre en main l’atelier</h2><p class="muted">Cas fictifs et démonstrations simulées. Les exemples illustrent une démarche et ne présentent pas de résultats expérimentaux.</p></div>
+        <button type="button" id="demo" class="secondary">Examiner une simulation</button>
+      </div>
+<div class="case-grid">
+          <article class="case-study"><button type="button" class="case-card" data-case="CAS-01" aria-pressed="false">
+            <span class="case-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17 18 5M6 5h4m-2-2v4m6 11h4m-2-2v4"/></svg><span>CAS-01</span></span>
+            <strong>Mathématiques</strong><span class="case-description">Comparer et justifier des fractions.</span>
+          </button><dl><dt>Contexte</dt><dd>Des étudiants appliquent une procédure de comparaison.</dd><dt>Enjeu pédagogique</dt><dd>Vérifier le sens de la procédure.</dd><dt>Démarche proposée</dt><dd>Demander une justification avec une représentation différente.</dd><dt>Éléments à examiner</dt><dd>Distinguer calcul exact et compréhension.</dd></dl></article>
+          <article class="case-study"><button type="button" class="case-card" data-case="CAS-02" aria-pressed="false">
+            <span class="case-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9m0 3C6 15 3 12 4 6c5 0 8 3 8 6m0 1c0-5 3-8 8-9 0 6-3 9-8 10M8 21h8"/></svg><span>CAS-02</span></span>
+            <strong>Sciences du vivant</strong><span class="case-description">Justifier une interprétation scientifique.</span>
+          </button><dl><dt>Contexte</dt><dd>Une séance en trinômes prévoit une restitution par rapporteur.</dd><dt>Enjeu pédagogique</dt><dd>Rendre la justification orale de chacun observable.</dd><dt>Démarche proposée</dt><dd>Planifier des prises de parole individuelles.</dd><dt>Éléments à examiner</dt><dd>Contrôler le temps et la couverture.</dd></dl></article>
+          <article class="case-study"><button type="button" class="case-card" data-case="CAS-03" aria-pressed="false">
+            <span class="case-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c4-1.6 7-.6 9 2 2-2.6 5-3.6 9-2v13c-4-1.6-7-.6-9 2-2-2.6-5-3.6-9-2zM12 7.5v13M6 9h3m6 0h3m-12 4h3m6 0h3"/></svg><span>CAS-03</span></span>
+            <strong>Histoire</strong><span class="case-description">Critiquer et contextualiser des sources.</span>
+          </button><dl><dt>Contexte</dt><dd>Les étudiants rendent une synthèse documentaire.</dd><dt>Enjeu pédagogique</dt><dd>Rendre visible leur critique des sources.</dd><dt>Démarche proposée</dt><dd>Demander une comparaison contextualisée.</dd><dt>Éléments à examiner</dt><dd>Vérifier l’usage de la provenance.</dd></dl></article>
+          <article class="case-study"><button type="button" class="case-card" data-case="CAS-04" aria-pressed="false">
+            <span class="case-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3m-12-3h6m-3-3v6"/></svg><span>CAS-04</span></span>
+            <strong>Enseignement avec IA</strong><span class="case-description">Identifier les opérations réellement observées.</span>
+          </button><dl><dt>Contexte</dt><dd>Une production écrite a été révisée avec une IA.</dd><dt>Enjeu pédagogique</dt><dd>Identifier les décisions prises par l’étudiant.</dd><dt>Démarche proposée</dt><dd>Faire justifier un choix de révision.</dd><dt>Éléments à examiner</dt><dd>Distinguer qualité du texte et contribution individuelle.</dd></dl></article>
+          <article class="case-study"><button type="button" class="case-card" data-case="CAS-05" aria-pressed="false">
+            <span class="case-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h15v9H9l-4 3v-3H3zM10 17h5l4 4v-4h2V9m-15 0h3m2 0h4"/></svg><span>CAS-05</span></span>
+            <strong>Anglais général</strong><span class="case-description">Argumenter en anglais et répondre spontanément.</span>
+          </button><dl><dt>Contexte</dt><dd>Une argumentation B2 est préparée avec une IA.</dd><dt>Enjeu pédagogique</dt><dd>Évaluer la réaction à une objection imprévue.</dd><dt>Démarche proposée</dt><dd>Observer un échange sans script.</dd><dt>Éléments à examiner</dt><dd>Séparer préparation, intelligibilité et interaction.</dd></dl></article>
+          <article class="case-study"><button type="button" class="case-card" data-case="CAS-06" aria-pressed="false">
+            <span class="case-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 11h8m-8 3h8m-8 3h5"/></svg><span>CAS-06</span></span>
+            <strong>Anglais scientifique</strong><span class="case-description">Rédiger un abstract et nuancer ses conclusions.</span>
+          </button><dl><dt>Contexte</dt><dd>Des étudiants de M1 rédigent un abstract assisté.</dd><dt>Enjeu pédagogique</dt><dd>Justifier la sélection des résultats et la prudence des conclusions.</dd><dt>Démarche proposée</dt><dd>Demander une justification individuelle et une révision.</dd><dt>Éléments à examiner</dt><dd>Distinguer langue, genre et interprétation scientifique.</dd></dl></article>
+        </div>
+    </section>
+    <section id="atelier" class="workshop" tabindex="-1">
+    <h2>Atelier enseignant</h2>
     <nav aria-label="Étapes de l’atelier" class="steps">
-      <button type="button" class="secondary" data-step="1" aria-current="step">01. Situation pédagogique</button>
-      <button type="button" class="secondary" data-step="2">02. Analyse avec Mistral ESR</button>
-      <button type="button" class="secondary" data-step="3">03. Didactic Harness</button>
-      <button type="button" class="secondary" data-step="4">04. Correction et rapport</button>
+      <button type="button" data-step="1" aria-current="step"><span class="step-index">01</span><span class="step-label">Décrire une situation</span><span class="step-state" hidden>Terminée</span></button>
+      <button type="button" data-step="2"><span class="step-index">02</span><span class="step-label">Obtenir une analyse</span><span class="step-state" hidden>Terminée</span></button>
+      <button type="button" data-step="3"><span class="step-index">03</span><span class="step-label">Examiner les recommandations</span><span class="step-state" hidden>Terminée</span></button>
+      <button type="button" data-step="4"><span class="step-index">04</span><span class="step-label">Ajuster et exporter</span><span class="step-state" hidden>Terminée</span></button>
     </nav>
     <p id="notice" role="status" aria-live="polite"></p>
     <div class="workspace">
       <section data-panel="1">
-        <h2 tabindex="-1">Situation pédagogique</h2>
+        <div class="form-divider">
+          <h2 id="situation-form" tabindex="-1">Décrire une situation</h2><h3>Informations indispensables</h3>
+          <p class="muted">Modifiez le cas chargé ou décrivez votre propre situation.</p>
+        </div>
+        <button type="button" class="secondary" id="new-situation">Créer une situation personnalisée</button>
+        <p class="privacy">Ne saisissez aucune donnée personnelle ou confidentielle, y compris dans les fichiers et réponses importés.</p>
         <label for="cas">Charger un cas fictif</label>
         <select id="cas"><option value="">Nouvelle situation</option></select>
         <div class="fields">
@@ -38,16 +152,16 @@
             <select id="analysis-language"><option value="fr">Français</option><option value="en">English</option></select>
           </label>
         </div>
-        <p class="muted">Saisissez la situation en français ou en anglais. Le format JSON C1 est commun aux deux langues.</p>
+        <p class="muted">La langue de l’analyse s’applique à la réponse attendue. Elle est indépendante de la langue de l’interface.</p>
         <div class="fields">
           <label>Identifiant <input id="id" required value="SITUATION-01"></label>
-          <label>Discipline <input id="discipline" required></label>
-          <label>Niveau <input id="niveau" required></label>
+          <label>Discipline <input id="discipline" placeholder="Ex. sciences du vivant" required></label>
+          <label>Niveau <input id="niveau" placeholder="Ex. première année de licence" required></label>
         </div>
-        <label>Objectifs, un par ligne <textarea id="objectifs" rows="2" required></textarea></label>
-        <label>Tâches, une par ligne <textarea id="taches" rows="2" required></textarea></label>
+        <label>Objectifs, un par ligne <textarea id="objectifs" rows="2" placeholder="Ex. justifier une interprétation" required></textarea></label>
+        <label>Tâches, une par ligne <textarea id="taches" rows="2" placeholder="Ex. comparer deux résultats et expliquer l’écart" required></textarea></label>
         <details>
-          <summary>Contraintes et observations</summary>
+          <summary>Informations complémentaires</summary>
           <div class="fields">
             <label>Effectif <input id="effectif" type="number" min="1"></label>
             <label>Nombre de groupes <input id="nombre" type="number" min="1"></label>
@@ -62,77 +176,67 @@
           <label>Évaluation <textarea id="evaluation" rows="2"></textarea></label>
         </details>
         <p class="muted" id="case-note"></p>
-        <button id="next-situation">Préparer l’analyse ESR</button>
+        <button id="next-situation">Continuer vers l’analyse</button>
       </section>
       <section data-panel="2" hidden>
-        <h2 tabindex="-1">Analyse avec Mistral ESR</h2>
+        <h2 tabindex="-1">Obtenir une analyse</h2>
+        <p>Préparez les consignes, copiez-les dans Mistral ESR, puis collez ou importez ici sa réponse complète.</p>
         <div class="actions">
-          <button id="prompt-button">Générer le prompt</button>
-          <button id="copy-prompt" class="secondary" disabled>Copier le prompt</button>
-          <button id="download-prompt" class="secondary" disabled>Télécharger le prompt</button>
-          <a class="button secondary" href="https://chat.celestia.cines.fr/chat" target="_blank" rel="noopener noreferrer">Ouvrir Le Chat ESR</a>
+          <button id="prompt-button">Générer les consignes</button>
+          <button id="copy-prompt" class="secondary" disabled>Copier les consignes</button>
+          <button id="download-prompt" class="download" disabled>Télécharger les consignes</button>
+          <a class="button secondary" href="https://chat.celestia.cines.fr/chat" target="_blank" rel="noopener noreferrer">Ouvrir Mistral ESR</a>
         </div>
-        <label>Prompt complet pour Le Chat ESR
-          <textarea id="prompt" rows="6" readonly spellcheck="false"></textarea>
-        </label>
-        <label>Réponse brute de Le Chat ESR
-          <textarea id="response" rows="8" spellcheck="false" placeholder="Collez ici la réponse complète, y compris le texte autour du JSON."></textarea>
+        <details id="prompt-details"><summary>Voir les consignes générées</summary>
+          <label>Consignes complètes <textarea id="prompt" rows="6" readonly spellcheck="false"></textarea></label>
+        </details>
+        <label>Réponse complète de Mistral ESR
+          <textarea id="response" rows="8" spellcheck="false" placeholder="Collez la réponse complète, y compris tout texte ajouté avant ou après le résultat."></textarea>
         </label>
         <label>Ou charger un fichier UTF-8 <input id="response-file" type="file" accept=".txt,.json,text/plain,application/json"></label>
-        <button id="check">Contrôler et conserver la tentative</button>
+        <button id="check">Examiner la réponse</button>
       </section>
     </div>
     <section data-panel="3" hidden>
-      <h2 tabindex="-1">Didactic Harness</h2>
-      <p class="muted" id="no-result">Contrôlez une réponse dans l’étape Analyse avec Mistral ESR ou lancez la démonstration.</p>
+      <h2 tabindex="-1">Examiner les recommandations</h2>
+      <p class="muted" id="no-result">Importez une réponse à l’étape précédente ou lancez la démonstration.</p>
       <div id="results" hidden>
         <label>Tentative à examiner <select id="attempt"></select></label>
         <div id="diagnostic"></div>
         <details>
-          <summary>Réponse conservée pour cette tentative</summary>
-          <label>Texte transmis au contrôle <textarea id="archived-response" rows="6" readonly></textarea></label>
+          <summary>Voir la réponse d’origine</summary>
+          <label>Réponse importée <textarea id="archived-response" rows="6" readonly></textarea></label>
         </details>
-        <button id="next-report">Voir la correction et le rapport</button>
+        <button id="next-report">Voir les ajustements et les exports</button>
       </div>
     </section>
     <section data-panel="4" hidden>
       <div class="section-head">
-        <h2 tabindex="-1">Correction et rapport</h2>
+        <h2 tabindex="-1">Ajuster et exporter</h2>
         <div class="actions">
-          <button id="export" class="secondary">Exporter le rapport</button>
-          <button id="export-json" class="secondary">Exporter les traces JSON</button>
+          <button id="export" class="download">Exporter le rapport</button>
+          <button id="export-json" class="download">Exporter les traces JSON</button>
         </div>
       </div>
-      <p class="muted">Les contrôles portent sur le scénario déclaré. Les décisions didactiques restent du ressort de l’enseignant. Exportez vos traces avant de fermer l’onglet.</p>
-      <div class="comparison" id="comparison"></div>
+      <p class="muted">Les vérifications portent sur le scénario déclaré. Elles ne valident pas sa pertinence scientifique ou pédagogique. Exportez vos traces avant de fermer l’onglet.</p>
+      <div class="comparison" id="comparison" tabindex="0" role="region" aria-label="Comparaison des tentatives"></div>
       <label>Tentative à corriger <select id="report-attempt"></select></label>
       <div id="correction-box" hidden>
-        <label>Demande de correction générée <textarea id="correction" rows="6" readonly></textarea></label>
+        <p>Copiez la demande pour obtenir une réponse révisée. Importez ensuite cette réponse pour comparer les tentatives.</p>
+        <details id="correction-details"><summary>Voir la demande de correction</summary>
+          <label>Demande de correction générée <textarea id="correction" rows="6" readonly></textarea></label>
+        </details>
         <button id="copy-correction" class="secondary">Copier la demande</button>
       </div>
     </section>
-    <details class="explainer">
-      <summary>Comprendre les Didactic Skills et les contrôles</summary>
-      <h2>Trois compétences didactiques</h2>
-      <dl>
-        <dt>DS01 · Objet didactique</dt><dd>Distingue le savoir visé, la tâche et les opérations attendues.</dd>
-        <dt>DS02 · Cohérence didactique</dt><dd>Examine l’alignement, les occasions de pratique, l’assistance et les contraintes.</dd>
-        <dt>DS03 · Preuves d’apprentissage</dt><dd>Examine ce que les observations permettent d’affirmer et à quelles conditions.</dd>
-      </dl>
-      <h2>Six contrôles de conformité</h2>
-      <dl>
-        <dt>H01 · Structure</dt><dd>Objet JSON, champs et valeurs attendus.</dd>
-        <dt>H02 · Temporalité</dt><dd>Durées, activités successives et simultanées.</dd>
-        <dt>H03 · Contraintes</dt><dd>Effectif, groupes et modifications à arbitrer.</dd>
-        <dt>H04 · Couverture individuelle</dt><dd>Occasions prévues, tours et disponibilité déclarée des observateurs.</dd>
-        <dt>H05 · Observations et preuves</dt><dd>Indices d’observation et portée déclarée des affirmations.</dd>
-        <dt>H06 · Abstention</dt><dd>Références déclarées et abstention lorsque la source manque.</dd>
-      </dl>
-      <p>Les résultats distinguent conformité, non-conformité, indétermination et revue humaine. Ils ne constituent pas une validation scientifique ni institutionnelle.</p>
-      <h2>Ressources disciplinaires</h2>
-      <p>English Language Teaching éclaire l’interaction orale et le feedback. Scientific English / ESP-EAP aide à distinguer maîtrise de la langue, conventions du genre et compréhension scientifique. Les ressources complètent les trois compétences pour l’analyse ESR.</p>
-    </details>
+
+    </section>
+    <section class="editorial-section about" id="a-propos">
+      <h2>Une aide à la décision pédagogique</h2>
+      <p>Socratik est un projet expérimental. Il aide à examiner des situations d’enseignement. L’enseignant reste décisionnaire. Socratik ne note pas les enseignants, ne certifie pas les apprentissages et ne remplace pas l’expertise disciplinaire.</p>
+      <p>Les vérifications se déroulent dans votre navigateur. Mistral ESR traite les seuls contenus que vous choisissez de lui transmettre. N’utilisez aucune donnée personnelle ou confidentielle.</p>
+    </section>
   </main>
-  <footer>Guillaume Massol<br>Université de Toulouse<br>Expérimentation Mistral ESR / AMUE — 2026<br><a href="./ATTRIBUTIONS.txt">Attributions</a> · <a href="./LICENSE.md">Licence des ressources</a></footer>
+  <footer>SOCRATIK · <span>Projet expérimental · 2026</span><br><a href="./ATTRIBUTIONS.txt">Attributions</a> · <a href="./LICENSE.md">Licence des ressources</a></footer>
 </body>
 </html>
