@@ -333,3 +333,5 @@ h2 { font-weight: 690; letter-spacing: -.025em; }
 @media (prefers-reduced-motion: reduce) {
   .hero-copy, .editorial-section.entered .domain-card { animation: none !important; }
 }
+
+.wordmark img { vertical-align: middle; margin-inline-end: .45rem; }

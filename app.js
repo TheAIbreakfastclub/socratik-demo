@@ -11,11 +11,11 @@ const english = {
   "Navigation principale": "Main navigation",
   "Langue de l’interface": "Interface language",
   "Adapter son enseignement à l'heure de l'IA.": "Rethinking your teaching in the age of AI.",
-  "Analysez vos activités pédagogiques, identifiez les usages pertinents de l'intelligence artificielle et faites évoluer vos modalités d'évaluation sans perdre de vue les apprentissages.": "Review your teaching activities, identify where AI can help and adapt your assessment methods while keeping learning in focus.",
+  "Un regard critique sur les usages pédagogiques de l'IA.": "A critical lens on AI in education.",
   "Analyser mon enseignement": "Review my teaching",
   "Explorer un exemple": "Explore an example",
   "Sans installation. Sans clé API. Toutes disciplines.": "No installation. No API key. For all disciplines.",
-  "Quatre façons d’utiliser Socratik": "Four ways to use Socratik",
+  "Quatre façons d’utiliser Didalens": "Four ways to use Didalens",
   "Concevoir et adapter ses cours": "Design and adapt your courses",
   "Adapter les activités aux objectifs d’apprentissage et aux contraintes de l’enseignement.": "Align activities with learning objectives and teaching constraints.",
   "Intégrer l’IA à ses pratiques": "Integrate AI into your teaching",
@@ -135,12 +135,12 @@ const english = {
   "Demande de correction générée": "Generated revision request",
   "Copier la demande": "Copy the request",
   "Une aide à la décision pédagogique": "Support for teaching decisions",
-  "Socratik est un projet expérimental. Il aide à examiner des situations d’enseignement. L’enseignant reste décisionnaire. Socratik ne note pas les enseignants, ne certifie pas les apprentissages et ne remplace pas l’expertise disciplinaire.": "Socratik is an experimental project that helps review teaching situations. The educator retains responsibility for decisions. Socratik does not grade educators, certify learning or replace disciplinary expertise.",
+  "Didalens est un projet expérimental. Il aide à examiner des situations d’enseignement. L’enseignant reste décisionnaire. Didalens ne note pas les enseignants, ne certifie pas les apprentissages et ne remplace pas l’expertise disciplinaire.": "Didalens is an experimental project that helps review teaching situations. The educator retains responsibility for decisions. Didalens does not grade educators, certify learning or replace disciplinary expertise.",
   "Les vérifications se déroulent dans votre navigateur. Mistral ESR traite les seuls contenus que vous choisissez de lui transmettre. N’utilisez aucune donnée personnelle ou confidentielle.": "Checks run in your browser. Mistral ESR processes only the material you choose to send. Do not use personal or confidential data.",
   "Projet expérimental · 2026": "Experimental project · 2026",
   "Attributions": "Attributions",
   "Licence des ressources": "Resource licence",
-  "Symbole Socratik, réseau hexagonal de concepts reliés": "Socratik symbol, a hexagonal network of connected concepts",
+  "Animation, réseau hexagonal de concepts reliés": "Animation of a hexagonal network of connected concepts",
   "Structure": "Response format",
   "Durées": "Timing",
   "Contraintes": "Constraints",
@@ -166,7 +166,7 @@ const english = {
   "Simulation 2 · correction formelle": "Simulation 2 · formal revision",
   "Simulation 1 · inférence sans observation": "Simulation 1 · inference without observation",
   "Simulation 2 · portée limitée aux observations": "Simulation 2 · claim limited to available observations",
-  "Socratik — Rapport enseignant": "Socratik — Teaching review",
+  "Didalens — Rapport enseignant": "Didalens — Teaching review",
   "Situation": "Situation",
   "Objectifs": "Objectives",
   "Tâches": "Tasks",
@@ -566,12 +566,12 @@ function exportData(asJSON) {
   exportedSituations.add(scenarioKey(data));
   refreshSteps();
   if (asJSON) {
-    download("socratik-traces.json", JSON.stringify({situation: data, tentatives: active}, null, 2),
+    download("didalens-traces.json", JSON.stringify({situation: data, tentatives: active}, null, 2),
       "application/json");
     return;
   }
   const text = [
-    t("Socratik — Rapport enseignant"), `${t("Situation")} ${data.id} · ${data.discipline} · ${data.niveau}`,
+    t("Didalens — Rapport enseignant"), `${t("Situation")} ${data.id} · ${data.discipline} · ${data.niveau}`,
     "", t("Objectifs"), ...data.objectifs.map((item) => `- ${item}`),
     "", t("Tâches"), ...data.taches.map((item) => `- ${item}`),
     ...active.flatMap((item, i) => [
@@ -582,7 +582,7 @@ function exportData(asJSON) {
         ...(uiLanguage === "fr" ? ["", item.correction] : [])] : []),
     ]),
   ].join("\n");
-  download("socratik-rapport.txt", text, "text/plain;charset=utf-8");
+  download("didalens-rapport.txt", text, "text/plain;charset=utf-8");
 }
 
 $("cas").addEventListener("change", () => loadSituation(cases[$("cas").value] ?? {id: "SITUATION-01"}));
@@ -627,7 +627,7 @@ action("next-situation", async () => {
 $("next-report").addEventListener("click", () => go("4"));
 $("copy-prompt").addEventListener("click", () => copy("prompt"));
 $("download-prompt").addEventListener("click", () =>
-  download("socratik-prompt-esr.json", $("prompt").value, "application/json"));
+  download("didalens-prompt-esr.json", $("prompt").value, "application/json"));
 $("copy-correction").addEventListener("click", () => copy("correction"));
 $("export").addEventListener("click", () => exportData(false));
 $("export-json").addEventListener("click", () => exportData(true));
@@ -729,6 +729,9 @@ for (const button of document.querySelectorAll("[data-ui-language]")) {
   button.addEventListener("click", () => {
     uiLanguage = button.dataset.uiLanguage;
     document.documentElement.lang = uiLanguage === "en" ? "en-GB" : "fr";
+    for (const meta of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) {
+      meta.content = t("Un regard critique sur les usages pédagogiques de l'IA.");
+    }
     for (const control of document.querySelectorAll("[data-ui-language]")) {
       control.setAttribute("aria-pressed", String(control === button));
     }
