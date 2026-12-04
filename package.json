@@ -1,0 +1,16 @@
+{
+  "name": "didalens",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && node --check app.js && node --check harness.js && node --check resources.js",
+    "lint": "node --check server.mjs && node --check app.js && node --check harness.js && node --check resources.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
+  }
+}

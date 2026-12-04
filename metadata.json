@@ -1,0 +1,8 @@
+{
+  "name": "DIDALENS | DIDACTIC INTELLIGENCE",
+  "description": "Un regard critique sur les usages pédagogiques de l'IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

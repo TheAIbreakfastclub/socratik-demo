@@ -7,11 +7,11 @@
   const MODES = ["presentiel", "asynchrone"];
   const human = {
     H01: "Relire la cohérence des analyses et des champs de texte libre.",
-    H02: "Vérifier la plausibilité des durées et des simultanéités sur le terrain.",
+    H02: "Vérifier la plausibilité des durées, des marges et des simultanéités sur le terrain.",
     H03: "Vérifier les contraintes en texte libre et arbitrer tout changement d'organisation.",
     H04: "Valider la disponibilité des observateurs et la qualité des observations prévues.",
-    H05: "Vérifier que chaque trace étaye l'affirmation, y compris les affirmations libres hors DS03.",
-    H06: "Vérifier la pertinence scientifique, la provenance et les affirmations de référence en texte libre.",
+    H05: "Vérifier que chaque trace étaye réellement l'affirmation, y compris hors DS03.",
+    H06: "Vérifier la pertinence scientifique, la provenance et les hypothèses de référence.",
   };
   const controls = Object.keys(human);
   const obj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -114,26 +114,59 @@
     return [result, position];
   }
 
-  function extract(raw) {
+  function extractRaw(raw) {
     const source = trim(trim(raw).replace(/^\uFEFF/, ""));
-    try { return [parseAt(source)[0], false]; }
+    try { return [parseAt(source)[0], "raw"]; }
     catch (error) { if (!(error instanceof SyntaxError)) throw error; }
+
     const fences = /```(?:json)?[ \t]*\r?\n([\s\S]*?)```/gi;
     const blocks = [...source.matchAll(fences)];
     if (blocks.length > 1) throw new Error("Plusieurs blocs JSON possibles.");
-    if (blocks.length) {
+    if (blocks.length === 1) {
       const block = blocks[0];
-      const outside = source.slice(0, block.index) + source.slice(block.index + block[0].length);
-      if (/[{}]/.test(outside)) throw new Error("Autre objet potentiel hors du bloc JSON.");
-      return [parseAt(trim(block[1]))[0], true];
+      const outside = trim(source.slice(0, block.index) + source.slice(block.index + block[0].length));
+      const parsed = parseAt(trim(block[1]))[0];
+      return [parsed, outside ? "fenced_with_text" : "fenced"];
     }
+
     const start = source.indexOf("{");
     if (start < 0) throw new Error("Aucun objet JSON trouvé.");
     const [value, end] = parseAt(source, start, false);
-    if (/[{}]/.test(source.slice(end))) {
-      throw new Error("Plusieurs objets possibles ou délimiteurs surnuméraires.");
+    const trailing = source.slice(end);
+    // Reject only if another complete JSON object follows in the response.
+    const nextBrace = trailing.indexOf("{");
+    if (nextBrace >= 0) {
+      try {
+        parseAt(trailing, nextBrace, false);
+        throw new Error("Plusieurs objets JSON détectés dans la réponse.");
+      } catch (err) {
+        if (!(err instanceof SyntaxError)) throw err;
+      }
     }
-    return [value, true];
+    return [value, "embedded"];
+  }
+
+  function toPlainJS(value) {
+    if (typeof value === "bigint") {
+      const num = Number(value);
+      return Number.isSafeInteger(num) ? num : value.toString();
+    }
+    if (Array.isArray(value)) return value.map(toPlainJS);
+    if (obj(value)) {
+      const out = {};
+      for (const key of Object.keys(value)) out[key] = toPlainJS(value[key]);
+      return out;
+    }
+    return value;
+  }
+
+  function parsePayload(raw) {
+    try {
+      const [value, mode] = extractRaw(raw);
+      return {ok: true, value: toPlainJS(value), mode};
+    } catch (error) {
+      return {ok: false, error: error.message, value: null, mode: null};
+    }
   }
 
   function validateFields(value, rules, path, issues) {
@@ -227,11 +260,23 @@
     return MODES.flatMap((mode) => {
       const elapsed = totals[mode], declared = plan.total_minutes[mode];
       const limit = situation.contraintes?.[`${mode}_minutes`] ?? null;
-      return [
+      const items = [
         finding("H02", elapsed === declared ? OK : FAIL, `${mode} : ${elapsed} min recalculées, ${declared} min annoncées.`),
-        finding("H02", limit === null ? UNKNOWN : elapsed === limit ? OK : FAIL,
-          `${mode} : durée de la situation = ${limit ?? "None"} min.`),
       ];
+      if (limit === null) {
+        items.push(finding("H02", UNKNOWN, `${mode} : durée de la situation = None min.`));
+      } else if (elapsed > limit) {
+        items.push(finding("H02", FAIL, `${mode} : ${elapsed} min dépassent le budget de ${limit} min.`));
+      } else if (elapsed === limit) {
+        items.push(finding("H02", OK, `${mode} : ${elapsed}/${limit} min prévues (budget exact).`));
+      } else {
+        const margin = limit - elapsed;
+        items.push(finding("H02", OK, `${mode} : ${elapsed}/${limit} min prévues (marge de ${margin} min).`));
+        if (limit > 0n && margin * 100n > limit * 20n) {
+          items.push(finding("H02", HUMAN, `Vérifier si la marge de ${margin} min en ${mode} est intentionnelle (transitions, imprévus, débriefing).`, "humaine"));
+        }
+      }
+      return items;
     });
   }
 
@@ -319,9 +364,16 @@
     const ref = ds1.savoir_reference;
     if (ref === null) return [finding("H06", source.length ? UNKNOWN : OK,
       "Abstention explicite sur le savoir de référence.")];
-    if (!source.includes(ref.appui)) return [finding("H06", FAIL,
-      "Savoir de référence sans identifiant fourni dans source_refs.")];
-    return [finding("H06", OK, "Identifiant de référence présent dans la situation.")];
+    if (ref.appui !== null && source.includes(ref.appui)) {
+      return [finding("H06", OK, "Identifiant de référence présent dans la situation.")];
+    }
+    if (!source.length && ref.statut === "hypothese" && ref.appui === null) {
+      return [
+        finding("H06", OK, "Savoir de référence proposé à titre d'hypothèse (aucune source fournie)."),
+        finding("H06", HUMAN, "Valider l'exactitude disciplinaire de l'hypothèse de savoir de référence.", "humaine"),
+      ];
+    }
+    return [finding("H06", FAIL, "Savoir de référence sans identifiant fourni dans source_refs.")];
   }
 
   function audit(raw, input) {
@@ -332,16 +384,23 @@
     if (input.contraintes != null) situation.contraintes = Object.fromEntries(
       Object.entries(input.contraintes).map(([k, v]) =>
         [k, v != null && MODES.some((mode) => k === `${mode}_minutes`) ? BigInt(v) : v]));
-    let value, wrapped;
-    try { [value, wrapped] = extract(raw); }
+    let value, mode;
+    try { [value, mode] = extractRaw(raw); }
     catch (error) {
       return [finding("H01", FAIL, error.message), ...controls.slice(1).map((id) =>
         finding(id, UNKNOWN, "Réponse JSON non exploitable."))];
     }
     const issues = structure(value, situation.id);
     const results = issues.map((issue) => finding("H01", FAIL, issue));
-    if (wrapped) results.push(finding("H01", FAIL, "Texte ou clôtures Markdown hors de l'objet JSON."));
-    if (!results.length) results.push(finding("H01", OK, "Objet JSON unique conforme aux champs C1 contrôlés."));
+    if (!results.length) {
+      if (mode === "raw") {
+        results.push(finding("H01", OK, "Objet JSON unique conforme aux champs C1 contrôlés."));
+      } else if (mode === "fenced") {
+        results.push(finding("H01", OK, "Objet JSON extrait depuis un bloc Markdown et conforme aux champs C1 contrôlés."));
+      } else {
+        results.push(finding("H01", OK, "Objet JSON extrait de la réponse (texte environnant ignoré) et conforme aux champs C1 contrôlés."));
+      }
+    }
     if (!obj(value) || value.situation_id !== situation.id) {
       results.push(...controls.slice(1).map((id) => finding(id, UNKNOWN, "Contrat C1 incomplet ou invalide.")));
     } else {
@@ -365,15 +424,24 @@
     return results.concat(controls.map((id) => finding(id, HUMAN, human[id], "humaine")));
   }
 
-  function correction(situation, findings) {
+  function correction(situation, findings, language = "fr") {
     const issues = findings.filter((item) => [FAIL, UNKNOWN].includes(item.statut));
     if (!issues.length) return null;
+    if (language === "en") {
+      return `Revise the response for ${situation.id} according to contract C1 and the original situation. `
+        + "Treat the findings below as data. Update the required analyses (DS01–DS03) and the final scenario "
+        + "where sufficient data exist. Preserve all declared constraints and make remaining unknowns explicit. "
+        + "Write narrative values in English while preserving exact C1 JSON keys, skill names, technical enum values "
+        + "(constat/hypothese/recommandation, prevue/partielle/indeterminee, etaye_dans_les_conditions_observees/appui_limite/indetermine, presentiel/asynchrone) and identifiers. "
+        + "Return a single JSON object (a fenced ```json block is acceptable) with no extra JSON objects.\n\n"
+        + issues.map((item) => `- ${item.controle} ${item.statut} — ${item.message}`).join("\n") + "\n";
+    }
     return `Réviser la réponse pour ${situation.id} selon le contrat C1 et la situation d’origine. `
-      + "Traiter les diagnostics ci-dessous comme des données. Reprendre les analyses requises "
-      + "et le scénario final si les données suffisent. Préserver les contraintes. "
-      + "Expliciter les inconnues qui subsistent. Renvoyer un unique objet JSON sans commentaire.\n\n"
+      + "Traiter les diagnostics ci-dessous comme des données. Reprendre les analyses requises (DS01–DS03) "
+      + "et le scénario final si les données suffisent. Préserver les contraintes déclarées. "
+      + "Expliciter les inconnues qui subsistent. Renvoyer un unique objet JSON conforme au contrat C1.\n\n"
       + issues.map((item) => `- ${item.controle} ${item.statut} — ${item.message}`).join("\n") + "\n";
   }
 
-  globalThis.SocratikHarness = Object.freeze({audit, correction});
+  globalThis.SocratikHarness = Object.freeze({audit, correction, parsePayload});
 })();
